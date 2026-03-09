@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-page: #f8fafc;
+  --color-card: #ffffff;
+  --color-card-alt: #f9fafb;
+  --color-heading: #111827;
+  --color-body: #4b5563;
+  --color-sub: #6b7280;
+  --color-muted: #9ca3af;
+  --color-faded: #d1d5db;
+  --color-edge: #e5e7eb;
+  --color-edge-soft: #f3f4f6;
+  --color-hover-bg: #f9fafb;
+  --color-input: #ffffff;
+  --color-showcase-accent: #6366f1;
+  --color-showcase-accent-soft: rgba(99, 102, 241, 0.08);
+  --color-showcase-number: rgba(99, 102, 241, 0.06);
+}
+
+.dark {
+  --color-page: #0a0e1a;
+  --color-card: #1a2035;
+  --color-card-alt: #151b2e;
+  --color-heading: #f1f5f9;
+  --color-body: #cbd5e1;
+  --color-sub: #94a3b8;
+  --color-muted: #64748b;
+  --color-faded: #475569;
+  --color-edge: rgba(51, 65, 85, 0.5);
+  --color-edge-soft: rgba(51, 65, 85, 0.3);
+  --color-hover-bg: #1e2642;
+  --color-input: #1e293b;
+  --color-showcase-accent: #818cf8;
+  --color-showcase-accent-soft: rgba(129, 140, 248, 0.1);
+  --color-showcase-number: rgba(129, 140, 248, 0.05);
+}
+
+body {
+  background: var(--color-page);
+  color: #1e293b;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.dark body {
+  color: #cbd5e1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Card hover lift */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dark .card-hover:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Progress bar animation */
+@keyframes progress-fill {
+  from { width: 0; }
+}
+
+.progress-animated {
+  animation: progress-fill 0.8s ease-out;
+}
+
+/* Display font for showcase */
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+/* Tech marquee animation */
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.animate-scroll-left:hover {
+  animation-play-state: paused;
+}
+
+/* Showcase glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4s ease-in-out infinite;
+}
